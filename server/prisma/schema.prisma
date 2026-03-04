@@ -1,0 +1,133 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String            @id @default(uuid())
+  nickname      String            @unique
+  email         String            @unique
+  password      String
+  topics        Topic[]
+  posts         Post[]
+  comments      Comment[]
+  memberships   CommunityMember[]
+  reactions     Reaction[]
+  reports       Report[]
+  blockers      Block[]           @relation("Blocker")
+  blocked       Block[]           @relation("Blocked")
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+}
+
+model Topic {
+  id            String            @id @default(uuid())
+  name          String            @unique
+  communities   Community[]
+  users         User[]
+  createdAt     DateTime          @default(now())
+}
+
+model Community {
+  id            String            @id @default(uuid())
+  name          String
+  description   String
+  topicId       String
+  topic         Topic             @relation(fields: [topicId], references: [id])
+  posts         Post[]
+  members       CommunityMember[]
+  createdAt     DateTime          @default(now())
+
+  @@index([topicId])
+}
+
+model CommunityMember {
+  id            String            @id @default(uuid())
+  userId        String
+  communityId   String
+  role          String            @default("MEMBER") // MEMBER, ADMIN
+  user          User              @relation(fields: [userId], references: [id])
+  community     Community         @relation(fields: [communityId], references: [id])
+  joinedAt      DateTime          @default(now())
+
+  @@unique([userId, communityId])
+  @@index([communityId])
+}
+
+model Post {
+  id            String            @id @default(uuid())
+  authorId      String
+  communityId   String
+  content       String
+  tags          String[]
+  imageUrls     String[]
+  status        String            @default("ACTIVE") // ACTIVE, HIDDEN, DELETED
+  isAnonymous   Boolean           @default(false)
+  reportCount   Int               @default(0)
+  author        User              @relation(fields: [authorId], references: [id])
+  community     Community         @relation(fields: [communityId], references: [id])
+  comments      Comment[]
+  reactions     Reaction[]
+  reports       Report[]
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  @@index([communityId, createdAt(sort: Desc)])
+  @@index([authorId])
+  @@index([status])
+}
+
+model Comment {
+  id            String            @id @default(uuid())
+  content       String
+  authorId      String
+  postId        String
+  parentId      String?
+  author        User              @relation(fields: [authorId], references: [id])
+  post          Post              @relation(fields: [postId], references: [id])
+  parent        Comment?          @relation("CommentReplies", fields: [parentId], references: [id])
+  replies       Comment[]         @relation("CommentReplies")
+  createdAt     DateTime          @default(now())
+
+  @@index([postId, createdAt])
+}
+
+model Reaction {
+  id            String            @id @default(uuid())
+  type          String            // HELPFUL, SUPPORT, SYMPATHY
+  userId        String
+  postId        String
+  user          User              @relation(fields: [userId], references: [id])
+  post          Post              @relation(fields: [postId], references: [id])
+  createdAt     DateTime          @default(now())
+
+  @@unique([userId, postId, type])
+  @@index([postId])
+}
+
+model Report {
+  id            String            @id @default(uuid())
+  reason        String
+  reporterId    String
+  postId        String
+  reporter      User              @relation(fields: [reporterId], references: [id])
+  post          Post              @relation(fields: [postId], references: [id])
+  createdAt     DateTime          @default(now())
+
+  @@unique([reporterId, postId])
+  @@index([postId])
+}
+
+model Block {
+  id            String            @id @default(uuid())
+  blockerId     String
+  blockedId     String
+  blocker       User              @relation("Blocker", fields: [blockerId], references: [id])
+  blocked       User              @relation("Blocked", fields: [blockedId], references: [id])
+  createdAt     DateTime          @default(now())
+
+  @@unique([blockerId, blockedId])
+}

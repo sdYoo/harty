@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: harty_admin
+      POSTGRES_PASSWORD: harty_password
+      POSTGRES_DB: harty_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - harty_pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
+
+volumes:
+  harty_pgdata:

@@ -1,0 +1,33 @@
+# ==== Flutter ====
+*.dart_tool/
+.packages
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+.metadata
+pubspec.lock
+
+# ==== NestJS / Node ====
+node_modules/
+dist/
+.nest/
+*.js.map
+*.tsbuildinfo
+
+# ==== Common ====
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+coverage/
+.vscode/
+*.swp
+*.swo
+
+# ==== Claude Code ====
+.claude/worktrees/
