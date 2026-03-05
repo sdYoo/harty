@@ -1,0 +1,159 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1772689960661,
+  "projectRoot": "/Users/yoo/Developer/harty",
+  "techStack": {
+    "languages": [],
+    "frameworks": [],
+    "packageManager": null,
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": null,
+    "testCommand": null,
+    "lintCommand": null,
+    "devCommand": null,
+    "scripts": {}
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "app",
+      "docs"
+    ],
+    "gitBranches": null
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "app": {
+      "path": "app",
+      "purpose": "Application code",
+      "fileCount": 8,
+      "lastAccessed": 1772689960643,
+      "keyFiles": [
+        "README.md",
+        "analysis_options.yaml",
+        "app.iml",
+        "pubspec.lock",
+        "pubspec.yaml"
+      ]
+    },
+    "docs": {
+      "path": "docs",
+      "purpose": "Documentation",
+      "fileCount": 2,
+      "lastAccessed": 1772689960644,
+      "keyFiles": [
+        "HARTY_DESIGN_SYSTEM.md",
+        "PRD.md"
+      ]
+    },
+    "server": {
+      "path": "server",
+      "purpose": null,
+      "fileCount": 11,
+      "lastAccessed": 1772689960644,
+      "keyFiles": [
+        "README.md",
+        "eslint.config.mjs",
+        "nest-cli.json",
+        "package-lock.json",
+        "package.json"
+      ]
+    },
+    "server/dist": {
+      "path": "server/dist",
+      "purpose": "Distribution/build output",
+      "fileCount": 4,
+      "lastAccessed": 1772689960645,
+      "keyFiles": [
+        "prisma.config.d.ts",
+        "prisma.config.js",
+        "prisma.config.js.map"
+      ]
+    },
+    "server/node_modules": {
+      "path": "server/node_modules",
+      "purpose": "Dependencies",
+      "fileCount": 1,
+      "lastAccessed": 1772689960648,
+      "keyFiles": []
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "docker-compose.yml",
+      "accessCount": 1,
+      "lastAccessed": 1772690146704,
+      "type": "file"
+    },
+    {
+      "path": "server/package.json",
+      "accessCount": 1,
+      "lastAccessed": 1772690147169,
+      "type": "file"
+    },
+    {
+      "path": "server/.env",
+      "accessCount": 1,
+      "lastAccessed": 1772690147534,
+      "type": "file"
+    },
+    {
+      "path": "app/pubspec.yaml",
+      "accessCount": 1,
+      "lastAccessed": 1772690147888,
+      "type": "file"
+    },
+    {
+      "path": "server/src/modules/auth/dto/signup.dto.ts",
+      "accessCount": 1,
+      "lastAccessed": 1772692501691,
+      "type": "file"
+    },
+    {
+      "path": "server/src/modules/auth/auth.service.ts",
+      "accessCount": 1,
+      "lastAccessed": 1772692502066,
+      "type": "file"
+    },
+    {
+      "path": "server/src/modules/auth/auth.controller.ts",
+      "accessCount": 1,
+      "lastAccessed": 1772692502481,
+      "type": "file"
+    },
+    {
+      "path": "server/prisma/schema.prisma",
+      "accessCount": 1,
+      "lastAccessed": 1772692518874,
+      "type": "file"
+    },
+    {
+      "path": "server/src/main.ts",
+      "accessCount": 1,
+      "lastAccessed": 1772692518978,
+      "type": "file"
+    },
+    {
+      "path": "server/src/prisma/prisma.service.ts",
+      "accessCount": 1,
+      "lastAccessed": 1772692535889,
+      "type": "file"
+    },
+    {
+      "path": "server/prisma.config.ts",
+      "accessCount": 1,
+      "lastAccessed": 1772692546098,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}
