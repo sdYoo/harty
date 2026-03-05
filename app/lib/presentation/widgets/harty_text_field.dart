@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/constants/app_colors.dart';
 
-class HartyTextField extends StatelessWidget {
+class HartyTextField extends StatefulWidget {
   final TextEditingController? controller;
   final String hintText;
   final bool obscureText;
@@ -22,21 +22,44 @@ class HartyTextField extends StatelessWidget {
   });
 
   @override
+  State<HartyTextField> createState() => _HartyTextFieldState();
+}
+
+class _HartyTextFieldState extends State<HartyTextField> {
+  late bool _obscured;
+
+  @override
+  void initState() {
+    super.initState();
+    _obscured = widget.obscureText;
+  }
+
+  @override
   Widget build(BuildContext context) {
     return TextField(
-      controller: controller,
-      obscureText: obscureText,
-      keyboardType: keyboardType,
-      onChanged: onChanged,
-      maxLines: maxLines,
+      controller: widget.controller,
+      obscureText: _obscured,
+      keyboardType: widget.keyboardType,
+      onChanged: widget.onChanged,
+      maxLines: widget.obscureText ? 1 : widget.maxLines,
       decoration: InputDecoration(
-        hintText: hintText,
+        hintText: widget.hintText,
         hintStyle: const TextStyle(color: AppColors.textHint, fontSize: 15),
-        errorText: errorText,
+        errorText: widget.errorText,
         filled: true,
         fillColor: AppColors.background,
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        suffixIcon: widget.obscureText
+            ? IconButton(
+                icon: Icon(
+                  _obscured ? Icons.visibility_off : Icons.visibility,
+                  color: AppColors.textHint,
+                  size: 20,
+                ),
+                onPressed: () => setState(() => _obscured = !_obscured),
+              )
+            : null,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide.none,
