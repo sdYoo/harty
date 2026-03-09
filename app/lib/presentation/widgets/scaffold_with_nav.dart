@@ -10,14 +10,27 @@ class ScaffoldWithNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // 홈(0), 커뮤니티(1)에서만 글쓰기 버튼 표시
+    final showFab =
+        navigationShell.currentIndex == 0 || navigationShell.currentIndex == 1;
+
     return Scaffold(
       body: navigationShell,
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => context.push('/post/create'),
-        backgroundColor: AppColors.hartyBlue,
-        child: const Icon(Icons.edit, color: Colors.white),
-      ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      floatingActionButton: showFab
+          ? Container(
+              margin: const EdgeInsets.only(bottom: 4),
+              child: FloatingActionButton(
+                onPressed: () => context.push('/post/create'),
+                elevation: 4,
+                backgroundColor: AppColors.hartyBlue,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: const Icon(Icons.edit_rounded, color: Colors.white),
+              ),
+            )
+          : null,
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       bottomNavigationBar: NavigationBar(
         selectedIndex: navigationShell.currentIndex,
         onDestinationSelected: (index) {
@@ -36,6 +49,11 @@ class ScaffoldWithNav extends StatelessWidget {
             icon: Icon(Icons.people_outline),
             selectedIcon: Icon(Icons.people),
             label: AppStrings.navCommunity,
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.map_outlined),
+            selectedIcon: Icon(Icons.map),
+            label: AppStrings.navMap,
           ),
           NavigationDestination(
             icon: Icon(Icons.notifications_outlined),

@@ -5,6 +5,7 @@ import '../../presentation/providers/auth_provider.dart';
 import '../../presentation/screens/auth/login_screen.dart';
 import '../../presentation/screens/community/community_screen.dart';
 import '../../presentation/screens/home/home_screen.dart';
+import '../../presentation/screens/map/map_screen.dart';
 import '../../presentation/screens/notification/notification_screen.dart';
 import '../../presentation/screens/onboarding/community_recommendation_screen.dart';
 import '../../presentation/screens/onboarding/nickname_screen.dart';
@@ -75,6 +76,14 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/main/community',
                 builder: (context, state) => const CommunityScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/main/map',
+                builder: (context, state) => const MapScreen(),
               ),
             ],
           ),

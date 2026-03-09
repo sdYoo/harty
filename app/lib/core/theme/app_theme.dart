@@ -9,9 +9,10 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: ColorScheme.fromSeed(
-        seedColor: AppColors.hartyBlue,
+        seedColor: AppColors.primary,
         brightness: Brightness.light,
         surface: AppColors.surface,
+        primary: AppColors.primary,
       ),
       scaffoldBackgroundColor: AppColors.background,
       textTheme: GoogleFonts.notoSansKrTextTheme(),
@@ -19,29 +20,59 @@ class AppTheme {
         backgroundColor: AppColors.surface,
         foregroundColor: AppColors.textPrimary,
         elevation: 0,
+        scrolledUnderElevation: 0,
         centerTitle: false,
       ),
       cardTheme: CardThemeData(
-        elevation: 2,
-        shadowColor: Colors.black.withValues(alpha: 0.08),
+        elevation: 0,
+        color: AppColors.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
+          side: const BorderSide(color: AppColors.border, width: 1),
         ),
       ),
       chipTheme: ChipThemeData(
-        backgroundColor: AppColors.hartyBlue.withValues(alpha: 0.1),
+        backgroundColor: AppColors.primaryLight,
         labelStyle: const TextStyle(
-          color: AppColors.hartyBlue,
+          color: AppColors.primary,
           fontSize: 12,
+          fontWeight: FontWeight.w500,
         ),
+        side: BorderSide.none,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(8),
         ),
+        padding: const EdgeInsets.symmetric(horizontal: 4),
       ),
-      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-        selectedItemColor: AppColors.hartyBlue,
-        unselectedItemColor: AppColors.textHint,
-        type: BottomNavigationBarType.fixed,
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: AppColors.surface,
+        indicatorColor: AppColors.primaryLight,
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return const TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+              color: AppColors.primary,
+            );
+          }
+          return const TextStyle(
+            fontSize: 11,
+            color: AppColors.textHint,
+          );
+        }),
+        iconTheme: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return const IconThemeData(color: AppColors.primary, size: 22);
+          }
+          return const IconThemeData(color: AppColors.textHint, size: 22);
+        }),
+        elevation: 0,
+        surfaceTintColor: Colors.transparent,
+      ),
+      dividerTheme: const DividerThemeData(
+        color: AppColors.divider,
+        thickness: 1,
+        space: 0,
       ),
     );
   }

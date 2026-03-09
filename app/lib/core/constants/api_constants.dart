@@ -21,4 +21,10 @@ class ApiConstants {
 
   // Reports
   static const reports = '/reports';
+
+  // Welfare Benefits
+  static const welfareBenefits = '/welfare-benefits';
+
+  // Rehab Centers
+  static const rehabCenters = '/rehab-centers';
 }

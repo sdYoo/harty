@@ -131,3 +131,50 @@ model Block {
 
   @@unique([blockerId, blockedId])
 }
+
+// data.go.kr 공공서비스(혜택) API 필드 구조 기반
+// 추후 행정안전부 API 연동 시 데이터소스만 교체
+model WelfareBenefit {
+  id              String    @id @default(uuid())
+  serviceId       String    @unique              // 서비스ID (data.go.kr 매핑)
+  serviceName     String                         // 서비스명
+  servicePurpose  String                         // 서비스목적요약
+  supportType     String                         // 지원유형 (현금, 현물, 바우처 등)
+  targetGroup     String                         // 지원대상
+  selectionCriteria String                       // 선정기준
+  supportContent  String                         // 지원내용
+  applyMethod     String                         // 신청방법
+  applyDeadline   String?                        // 신청기한
+  applyUrl        String?                        // 신청 URL
+  contactInfo     String                         // 문의처
+  governingOrg    String                         // 소관기관명
+  departmentName  String                         // 부서명
+  region          String                         // 지역 (시/구/동)
+  category        String    @default("DISABILITY") // DISABILITY, REHABILITATION, WELFARE
+  isActive        Boolean   @default(true)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([region])
+  @@index([category])
+  @@index([isActive])
+}
+
+// 재활센터/병원 정보
+model RehabCenter {
+  id          String   @id @default(uuid())
+  name        String                         // 기관명
+  type        String                         // HOSPITAL, REHAB_CENTER, WELFARE_CENTER
+  address     String                         // 주소
+  phone       String?                        // 전화번호
+  latitude    Float                          // 위도
+  longitude   Float                          // 경도
+  region      String                         // 지역 (시/구/동)
+  specialties String[]                       // 전문 분야 (재활의학, 물리치료 등)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([region])
+  @@index([type])
+}

@@ -49,7 +49,7 @@ export class AuthService {
 
     const tokens = await this.generateTokens(user.id, user.email);
 
-    return { user, ...tokens };
+    return { user, tokens };
   }
 
   async login(dto: LoginDto) {
@@ -72,7 +72,7 @@ export class AuthService {
 
     return {
       user: { id: user.id, email: user.email, nickname: user.nickname },
-      ...tokens,
+      tokens,
     };
   }
 

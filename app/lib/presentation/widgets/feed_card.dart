@@ -25,150 +25,165 @@ class FeedCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Community & Author
-            Row(
-              children: [
-                Text(
-                  communityName,
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppColors.border, width: 1),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // 상단: 커뮤니티 + 작성자
+          Row(
+            children: [
+              Container(
+                width: 28,
+                height: 28,
+                decoration: BoxDecoration(
+                  color: AppColors.primaryLight,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: const Icon(
+                  Icons.people_rounded,
+                  size: 14,
+                  color: AppColors.primary,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      communityName,
+                      style: const TextStyle(
+                        color: AppColors.textPrimary,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    Text(
+                      authorName,
+                      style: const TextStyle(
+                        color: AppColors.textHint,
+                        fontSize: 11,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+
+          // 본문
+          Text(
+            content,
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              color: AppColors.textPrimary,
+              fontSize: 14,
+              height: 1.6,
+            ),
+          ),
+          const SizedBox(height: 10),
+
+          // 태그
+          Wrap(
+            spacing: 6,
+            runSpacing: 4,
+            children: tags.map((tag) {
+              return Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color: AppColors.primaryLight,
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Text(
+                  '#$tag',
                   style: const TextStyle(
-                    color: AppColors.hartyBlue,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
+                    color: AppColors.primary,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
-                const Spacer(),
-                Text(
-                  authorName,
-                  style: const TextStyle(
-                    color: AppColors.textSecondary,
-                    fontSize: 12,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
+              );
+            }).toList(),
+          ),
+          const SizedBox(height: 12),
 
-            // Tags
-            Wrap(
-              spacing: 6,
-              children: tags.map((tag) {
-                return Chip(
-                  label: Text('#$tag'),
-                  visualDensity: VisualDensity.compact,
-                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                );
-              }).toList(),
+          // 의료 고지
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(
+              color: AppColors.divider,
+              borderRadius: BorderRadius.circular(4),
             ),
-            const SizedBox(height: 8),
-
-            // Content (max 3 lines)
-            Text(
-              content,
-              maxLines: 3,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                color: AppColors.textPrimary,
-                fontSize: 14,
-                height: 1.5,
-              ),
+            child: const Text(
+              '이 정보는 전문적인 의료 조언을 대체할 수 없습니다',
+              style: TextStyle(color: AppColors.textHint, fontSize: 10),
             ),
-            const SizedBox(height: 12),
+          ),
+          const SizedBox(height: 12),
 
-            // Medical disclaimer
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              decoration: BoxDecoration(
-                color: AppColors.border,
-                borderRadius: BorderRadius.circular(4),
-              ),
-              child: const Text(
-                '이 정보는 전문적인 의료 조언을 대체할 수 없습니다',
-                style: TextStyle(
-                  color: AppColors.textHint,
-                  fontSize: 10,
-                ),
-              ),
-            ),
-            const SizedBox(height: 12),
-
-            // Reactions & Comments
-            Row(
-              children: [
-                _ReactionButton(
+          // 리액션
+          Row(
+            children: [
+              _Reaction(
                   icon: Icons.lightbulb_outline,
-                  label: '도움돼요',
                   count: helpfulCount,
-                  color: AppColors.helpful,
-                ),
-                const SizedBox(width: 12),
-                _ReactionButton(
+                  color: AppColors.primary),
+              const SizedBox(width: 16),
+              _Reaction(
                   icon: Icons.favorite_border,
-                  label: '응원해요',
                   count: supportCount,
-                  color: AppColors.support,
-                ),
-                const SizedBox(width: 12),
-                _ReactionButton(
+                  color: AppColors.support),
+              const SizedBox(width: 16),
+              _Reaction(
                   icon: Icons.handshake_outlined,
-                  label: '공감해요',
                   count: sympathyCount,
-                  color: AppColors.sympathy,
-                ),
-                const Spacer(),
-                Icon(
-                  Icons.chat_bubble_outline,
-                  size: 16,
-                  color: AppColors.textSecondary,
-                ),
-                const SizedBox(width: 4),
-                Text(
-                  '$commentCount',
-                  style: const TextStyle(
-                    color: AppColors.textSecondary,
-                    fontSize: 12,
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
+                  color: AppColors.success),
+              const Spacer(),
+              Icon(Icons.chat_bubble_outline,
+                  size: 15, color: AppColors.textHint),
+              const SizedBox(width: 4),
+              Text(
+                '$commentCount',
+                style: const TextStyle(
+                    color: AppColors.textHint, fontSize: 12),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
 }
 
-class _ReactionButton extends StatelessWidget {
+class _Reaction extends StatelessWidget {
   final IconData icon;
-  final String label;
   final int count;
   final Color color;
-
-  const _ReactionButton({
-    required this.icon,
-    required this.label,
-    required this.count,
-    required this.color,
-  });
+  const _Reaction(
+      {required this.icon, required this.count, required this.color});
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () {}, // TODO: toggle reaction
+      onTap: () {},
       borderRadius: BorderRadius.circular(8),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 16, color: color),
+          Icon(icon, size: 15, color: color),
           const SizedBox(width: 4),
           Text(
             '$count',
-            style: TextStyle(color: color, fontSize: 12),
+            style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w500),
           ),
         ],
       ),

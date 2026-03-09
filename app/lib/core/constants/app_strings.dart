@@ -7,6 +7,7 @@ class AppStrings {
   // 네비게이션
   static const navHome = '홈';
   static const navCommunity = '커뮤니티';
+  static const navMap = '동네지도';
   static const navNotification = '알림';
   static const navProfile = '마이';
 

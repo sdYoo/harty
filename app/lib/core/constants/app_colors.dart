@@ -3,23 +3,30 @@ import 'package:flutter/material.dart';
 class AppColors {
   AppColors._();
 
-  // Primary
-  static const hartyBlue = Color(0xFF5E72E4);
-  static const healingGreen = Color(0xFF2DCE89);
+  // ── Brand ──
+  static const primary = Color(0xFF6C63FF);       // 하티 바이올렛
+  static const primaryLight = Color(0xFFEEECFF);   // 바이올렛 틴트
+  static const primaryMuted = Color(0xFF9B95FF);   // 바이올렛 뮤트
 
-  // Accent
-  static const warmCoral = Color(0xFFFF8A65);
+  // ── Semantic ──
+  static const success = Color(0xFF34C77B);
+  static const warning = Color(0xFFFFB547);
+  static const error = Color(0xFFFF6B6B);
 
-  // Neutral
-  static const background = Color(0xFFF8F9FA);
+  // ── Neutral ──
+  static const background = Color(0xFFF7F7FB);
   static const surface = Color(0xFFFFFFFF);
-  static const textPrimary = Color(0xFF1A1A2E);
-  static const textSecondary = Color(0xFF6C757D);
-  static const textHint = Color(0xFFADB5BD);
-  static const border = Color(0xFFE9ECEF);
+  static const textPrimary = Color(0xFF1E1E2E);
+  static const textSecondary = Color(0xFF8E8E9A);
+  static const textHint = Color(0xFFBBBBC5);
+  static const border = Color(0xFFEBEBF0);
+  static const divider = Color(0xFFF2F2F6);
 
-  // Reaction colors
-  static const helpful = Color(0xFF5E72E4);
-  static const support = Color(0xFFFF8A65);
-  static const sympathy = Color(0xFF2DCE89);
+  // ── Legacy aliases (다른 파일 호환) ──
+  static const hartyBlue = primary;
+  static const healingGreen = success;
+  static const warmCoral = error;
+  static const helpful = primary;
+  static const support = Color(0xFFFF8A9B);
+  static const sympathy = success;
 }
