@@ -32,6 +32,12 @@ dependencies:
   flutter_map: ^7.0.2
   latlong2: ^0.9.1
 
+  # Location
+  geolocator: ^13.0.2
+
+  # Environment
+  flutter_dotenv: ^5.2.1
+
   # UI
   google_fonts: ^6.2.1
   flutter_svg: ^2.0.17
@@ -53,3 +59,5 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - .env
